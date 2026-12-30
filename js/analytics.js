@@ -22,8 +22,8 @@ if (GA_ID) {
     if (!a) return;
     const h = a.href || "";
     if (h.indexOf("wa.me") !== -1)             gtag("event", "whatsapp_click");
-    else if (h.indexOf("fiverr.com") !== -1)   gtag("event", "fiverr_click");
     else if (h.indexOf("upwork.com") !== -1)   gtag("event", "upwork_click");
+    else if (h.indexOf("Aashar-Tanveer-Resume.pdf") !== -1) gtag("event", "resume_download");
     else if (h.indexOf("linkedin.com") !== -1) gtag("event", "linkedin_click");
     else if (h.indexOf("mailto:") === 0)       gtag("event", "email_click");
     else if (h.indexOf("tel:") === 0)          gtag("event", "phone_click");
