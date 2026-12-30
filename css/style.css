@@ -467,11 +467,11 @@ section { padding: 84px 0; }
 .cert-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 400;
   background: rgba(10, 24, 48, 0.92);
   display: grid;
   place-items: center;
-  padding: 28px 18px 18px;
+  padding: 64px 18px 18px;
 }
 .cert-lightbox[hidden] { display: none; }
 .cert-lightbox img {
