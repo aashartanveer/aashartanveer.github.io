@@ -25,6 +25,31 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// Certificate lightbox
+const certLightbox = document.getElementById("certLightbox");
+if (certLightbox) {
+  const openCert = () => {
+    certLightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+  const closeCert = () => {
+    certLightbox.hidden = true;
+    document.body.style.overflow = "";
+  };
+  document.querySelectorAll("[data-cert-open]").forEach(btn => {
+    btn.addEventListener("click", openCert);
+  });
+  certLightbox.querySelectorAll("[data-cert-close]").forEach(btn => {
+    btn.addEventListener("click", closeCert);
+  });
+  certLightbox.addEventListener("click", e => {
+    if (e.target === certLightbox) closeCert();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !certLightbox.hidden) closeCert();
+  });
+}
+
 // FAQ accordion
 document.querySelectorAll(".faq-q").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -76,12 +101,14 @@ const counterObserver = new IntersectionObserver(
       const target = parseFloat(el.dataset.count);
       const prefix = el.dataset.prefix || "";
       const suffix = el.dataset.suffix || "";
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
       if (isNaN(target)) return;
       const duration = 1500;
       const start = performance.now();
       const tick = now => {
         const p = Math.min((now - start) / duration, 1);
-        el.textContent = prefix + Math.round(target * easeOut(p)) + suffix;
+        const value = target * easeOut(p);
+        el.textContent = prefix + (decimals > 0 ? value.toFixed(decimals) : Math.round(value)) + suffix;
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
